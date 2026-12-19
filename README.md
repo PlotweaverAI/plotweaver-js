@@ -17,7 +17,7 @@ Node 18 or newer. Also runs in Bun, Deno and edge runtimes. Fully typed.
 Create a key in the [PlotWeaver dashboard](https://app.plotweaver.app) under **API Keys**, then set it in your environment:
 
 ```bash
-export PLOTWEAVER_API_KEY="pw_live_..."
+export PLOTWEAVER_API_KEY="pw_prod_..."
 ```
 
 Keep the key on your server. Never ship it in a mobile app or a browser bundle: call PlotWeaver from your backend instead. The client refuses to start in a browser unless you pass `dangerouslyAllowBrowser: true` behind your own proxy.

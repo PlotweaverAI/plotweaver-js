@@ -1,0 +1,29 @@
+name: Publish to npm
+
+# Runs when a release tag like v0.1.0 is pushed. Uses npm trusted publishing: no token is stored anywhere.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: "https://registry.npmjs.org"
+      - run: npm install -g npm@latest
+      - name: Check the tag matches the package version
+        run: |
+          v=$(node -p "require('./package.json').version")
+          test "v$v" = "${GITHUB_REF_NAME}" || { echo "Tag ${GITHUB_REF_NAME} does not match version $v"; exit 1; }
+      - run: npm ci
+      - run: npm run typecheck && npm test && npm run build
+      - run: npm publish --provenance --access public

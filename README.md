@@ -11,6 +11,8 @@ The official JavaScript and TypeScript library for the [PlotWeaver](https://www.
 
 Text to speech, voice cloning, speech to text (files and real time), translation and dubbing in Yorùbá, Hausa, Igbo, Nigerian Pidgin, Nigerian English and many more African languages.
 
+Full guide and reference: **[www.plotweaver.app/docs/sdks/javascript](https://www.plotweaver.app/docs/sdks/javascript)**
+
 ## Install
 
 ```bash

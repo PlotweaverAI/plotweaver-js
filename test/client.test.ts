@@ -121,7 +121,9 @@ describe("client", () => {
     expect(JSON.parse(String(f0.get("keyterms")))).toEqual(["Coartem", "Lonart|lo nat"]);
     await client.transcriptions.create({ file: wav });
     expect((forms[1]!.get("file") as File).name).toBe("audio");
-    await client.transcriptions.create({ file: new File([wav], "x.mp3") });
+    // Node 18 has no global File; node:buffer exports it there.
+    const FileCtor: typeof File = (globalThis as { File?: typeof File }).File ?? ((await import("node:buffer")).File as unknown as typeof File);
+    await client.transcriptions.create({ file: new FileCtor([wav], "x.mp3") });
     expect((forms[2]!.get("file") as File).name).toBe("x.mp3");
     await client.transcriptions.create({ file: { name: "clip.ogg", data: wav } });
     expect((forms[3]!.get("file") as File).name).toBe("clip.ogg");

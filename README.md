@@ -1,6 +1,6 @@
 # PlotWeaver JavaScript and TypeScript library
 
-<p align="center"><img src="assets/banner.png" alt="PlotWeaver JavaScript and TypeScript library" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/PlotweaverAI/plotweaver-js/main/assets/banner.png" alt="PlotWeaver JavaScript and TypeScript library" width="100%"></p>
 
 [![npm](https://img.shields.io/npm/v/plotweaver?style=flat&labelColor=001F22&color=C5FF00)](https://www.npmjs.com/package/plotweaver)
 [![Node](https://img.shields.io/node/v/plotweaver?style=flat&labelColor=001F22&color=C5FF00)](https://www.npmjs.com/package/plotweaver)

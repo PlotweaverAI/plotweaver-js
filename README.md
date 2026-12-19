@@ -185,6 +185,27 @@ const video = await client.dubbing.download(job, "video.mp4");
 
 Fix a line afterwards with `client.dubbing.correctLine(job.id, 3, { text: "..." })`.
 
+## Tokens for mobile and web apps
+
+Your API key stays on your server. When an app or web page needs to call PlotWeaver directly, mint a short-lived token on your server:
+
+```ts
+// on your server
+const { token } = await client.tokens.create({ scopes: ["speech", "transcription"], ttl_seconds: 600 });
+```
+
+and use it in the app or browser. Pass a function and the library fetches a new token from your backend shortly before the old one expires:
+
+```ts
+// in the browser or app
+const client = new PlotWeaver({
+  token: async () => (await fetch("/api/plotweaver-token")).json().then((r) => r.token),
+});
+const speech = await client.speech.create({ text: "Ẹ kú àárọ̀", language: "yo" });
+```
+
+A token works only for its scopes (`speech`, `transcription`, `translation`, `documents`, `voice_cloning`), for up to an hour, and is billed to the key that minted it. Revoking the key stops all of its tokens.
+
 ## More
 
 | | |

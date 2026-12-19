@@ -3,6 +3,7 @@ import {
   DocumentsResource,
   DubbingResource,
   LanguagesResource,
+  TokensResource,
   TranscriptionsResource,
   TranslationsResource,
   UsageResource,
@@ -22,7 +23,8 @@ import { SpeechResource } from "./speech.js";
  * await speech.save("hello.wav");
  * ```
  *
- * Keep your API key on your server: never ship it in a mobile app or a browser bundle.
+ * Keep your API key on your server: never ship it in a mobile app or a browser bundle. In an app,
+ * use a short-lived token from your server: `new PlotWeaver({ token: () => fetchTokenFromMyServer() })`.
  */
 export class PlotWeaver {
   /** Text to speech: whole files, streaming and one-off cloning. */
@@ -41,6 +43,8 @@ export class PlotWeaver {
   /** Keep only the voice in a recording or video. */
   readonly voiceIsolation: VoiceIsolationResource;
   readonly usage: UsageResource;
+  /** Short-lived tokens for mobile and web apps (call on your server). */
+  readonly tokens: TokensResource;
 
   private readonly transport: Transport;
 
@@ -55,6 +59,7 @@ export class PlotWeaver {
     this.dubbing = new DubbingResource(this.transport);
     this.voiceIsolation = new VoiceIsolationResource(this.transport);
     this.usage = new UsageResource(this.transport);
+    this.tokens = new TokensResource(this.transport);
   }
 
   get baseURL(): string {

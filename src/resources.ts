@@ -89,7 +89,7 @@ export class TranscriptionsResource {
    * For phone audio use `{ sampleRate: 8000, encoding: "mulaw" }`.
    */
   async realtime(options: RealtimeOptions = {}): Promise<RealtimeConnection> {
-    return RealtimeConnection.open(this.t.apiKey, this.t.baseURL, options);
+    return RealtimeConnection.open(await this.t.credential(), this.t.baseURL, options);
   }
 }
 
@@ -267,7 +267,7 @@ abstract class JobsResource {
     const url = this.fileURL(job, name);
     const ours = new URL(url).host === new URL(this.t.baseURL).host;
     const res = await this.t.fetch(url, {
-      headers: ours ? { "X-API-Key": this.t.apiKey } : {},
+      headers: ours ? { "X-API-Key": await this.t.credential() } : {},
       signal: opts?.signal ?? null,
     });
     if (!res.ok) throw new PlotWeaverError(`Download of ${name} failed with HTTP ${res.status}`);
@@ -352,5 +352,36 @@ export class UsageResource {
   /** Usage totals and breakdowns between `start` and `end` (`YYYY-MM-DD`, default the last 30 days). */
   summary(params: { start?: string; end?: string } = {}, opts?: RequestOptions): Promise<UsageSummary> {
     return this.t.json<UsageSummary>({ method: "GET", path: "/usage/summary", query: params }, opts);
+  }
+}
+
+// --- client tokens ---------------------------------------------------------------------------------------
+
+export type TokenScope = "speech" | "transcription" | "translation" | "documents" | "voice_cloning";
+
+export interface TokenParams {
+  /** What the token may do. Default `speech`, `transcription`, `translation`. */
+  scopes?: TokenScope[];
+  /** How long it lasts, 60 to 3600 seconds. Default 900. */
+  ttl_seconds?: number;
+}
+
+export interface ClientToken {
+  /** Give this to your app: `new PlotWeaver({ token })`. */
+  token: string;
+  expires_at: string;
+  expires_in: number;
+  scopes: TokenScope[];
+}
+
+export class TokensResource {
+  constructor(private readonly t: Transport) {}
+
+  /**
+   * Mint a short-lived token for a mobile or web app. Call this on your server, with your API key;
+   * the token works only for its scopes, expires, and is billed to this key.
+   */
+  async create(params: TokenParams = {}, opts?: RequestOptions): Promise<ClientToken> {
+    return this.t.json<ClientToken>({ method: "POST", path: "/tokens", json: params }, opts);
   }
 }

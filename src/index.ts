@@ -18,9 +18,12 @@ export {
 } from "./errors.js";
 export { RealtimeConnection, type RealtimeOptions } from "./realtime.js";
 export type {
+  ClientToken,
   CloneVoiceParams,
   DubbingParams,
   SubtitleParams,
+  TokenParams,
+  TokenScope,
   TranscriptionParams,
   TranslationParams,
   WaitOptions,

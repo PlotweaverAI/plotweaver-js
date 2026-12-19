@@ -1,6 +1,6 @@
 {
   "name": "plotweaver",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "The official JavaScript and TypeScript library for the PlotWeaver API: speech AI for African languages",
   "license": "Apache-2.0",
   "author": "PlotWeaver",

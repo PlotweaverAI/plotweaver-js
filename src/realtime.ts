@@ -111,7 +111,7 @@ export class RealtimeConnection implements AsyncIterable<RealtimeEvent> {
     }
     const GlobalWS = (globalThis as unknown as { WebSocket?: new (url: string) => MinimalSocket & Record<string, unknown> }).WebSocket;
     if (!GlobalWS) throw new PlotWeaverError("Real-time transcription needs a WebSocket: install the 'ws' package");
-    // runtimes whose WebSocket cannot send headers take the key in the query string (server side only)
+    // WebSockets that cannot send headers (browsers) take the credential in the query string: a client token there, never a key
     u.searchParams.set("api_key", apiKey);
     const s = new GlobalWS(u.toString());
     s.binaryType = "arraybuffer";

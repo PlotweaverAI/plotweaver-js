@@ -22,6 +22,7 @@ const client = new PlotWeaver({ apiKey, baseURL, timeout, maxRetries, fetch, def
 | `maxRetries` | `2` | Retries for busy engines (429, 502, 503, 504) and network errors. |
 | `fetch` | global `fetch` | Your own fetch (tests, proxies, older runtimes). |
 | `defaultHeaders` | | Extra headers on every request. |
+| `token` | | A short-lived client token, or a function returning one, for apps and browsers (see Tokens). Used instead of `apiKey`. |
 | `dangerouslyAllowBrowser` | `false` | Only behind your own proxy that adds the key on the server. |
 
 ## Speech
@@ -198,6 +199,14 @@ Every language, or those supporting `service`: `tts`, `tts_clone`, `asr` or `tra
 ### `client.usage.summary({ start, end }) -> UsageSummary`
 
 Usage totals and breakdowns between `start` and `end` (`YYYY-MM-DD`, default the last 30 days).
+
+## Tokens
+
+### `client.tokens.create({ scopes, ttl_seconds }) -> ClientToken`
+
+A short-lived token for a mobile or web app. Call it on your server, with your API key. `scopes` is any of `speech`, `transcription`, `translation`, `documents`, `voice_cloning` (default the first three); `ttl_seconds` is 60 to 3600 (default 900). `ClientToken` has `token`, `expires_at`, `expires_in` and `scopes`.
+
+In the app, create the client with `new PlotWeaver({ token })`: a token string, or a function that returns a fresh token from your backend. A function is called again shortly before each token expires, and once more if a request is refused as expired.
 
 ## Errors
 

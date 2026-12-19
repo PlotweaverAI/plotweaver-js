@@ -1,5 +1,10 @@
 # PlotWeaver JavaScript and TypeScript library
 
+[![npm](https://img.shields.io/npm/v/plotweaver?style=flat&labelColor=001F22&color=C5FF00)](https://www.npmjs.com/package/plotweaver)
+[![Node](https://img.shields.io/node/v/plotweaver?style=flat&labelColor=001F22&color=C5FF00)](https://www.npmjs.com/package/plotweaver)
+[![License](https://img.shields.io/badge/license-Apache%202.0-C5FF00?labelColor=001F22)](https://github.com/PlotweaverAI/plotweaver-js/blob/main/LICENSE)
+[![X](https://img.shields.io/badge/X-plotweaverapp-C5FF00?labelColor=001F22)](https://x.com/plotweaverapp)
+
 The official JavaScript and TypeScript library for the [PlotWeaver](https://www.plotweaver.app) API: speech AI for African languages.
 
 Text to speech, voice cloning, speech to text (files and real time), translation and dubbing in Yorùbá, Hausa, Igbo, Nigerian Pidgin, Nigerian English and many more African languages.
@@ -14,13 +19,27 @@ Node 18 or newer. Also runs in Bun, Deno and edge runtimes. Fully typed.
 
 ## Get an API key
 
-Create a key in the [PlotWeaver dashboard](https://app.plotweaver.app) under **API Keys**, then set it in your environment:
+Create a key in the [PlotWeaver app](https://app.plotweaver.app) under **API Keys**, then set it in your environment:
 
 ```bash
 export PLOTWEAVER_API_KEY="pw_prod_..."
 ```
 
 Keep the key on your server. Never ship it in a mobile app or a browser bundle: call PlotWeaver from your backend instead. The client refuses to start in a browser unless you pass `dangerouslyAllowBrowser: true` behind your own proxy.
+
+## Models
+
+You rarely need to choose a model: send a language and, if you like, a voice, and the API picks the right one. Pin one with `model` when you need to.
+
+| Model | ID | Best for |
+|---|---|---|
+| STORM v1.5 | `storm-v1` | Built-in voices for Yorùbá, Hausa, Igbo, Nigerian Pidgin and Nigerian English |
+| STORM Gust 1.0 | `storm-gust` | Voice cloning and the fastest streaming in the five Nigerian languages, for voice agents and calls |
+| STORM Ensemble 3.0 | `storm-ensemble` | Built-in voices for 57 African languages outside Nigeria |
+| STORM v3 | `storm-v3` | 70 African languages, with a preset or cloned voice |
+| STORM ASR 2.0 | | Speech to text for the five Nigerian languages and speech that mixes them |
+| STORM ASR 3.0 (beta) | | Speech to text for 20 more African languages, such as Swahili, Zulu and Amharic |
+| STORM MT 2.0 | | Translation in all 20 directions between `en`, `yo`, `ha`, `ig` and `pcm` |
 
 ## Text to speech
 
@@ -212,9 +231,23 @@ await client.speech.create({ text: "Sannu", language: "ha" }, { signal: AbortSig
 
 ## Links
 
-- [API documentation](https://app.plotweaver.app/docs)
+- [Reference](https://github.com/PlotweaverAI/plotweaver-js/blob/main/reference.md): every method and parameter
+- [API documentation](https://github.com/PlotweaverAI/Plotweaver-api-docs)
+- [Interactive API reference](https://api.plotweaver.app/docs)
 - [Pricing](https://www.plotweaver.app/pricing)
-- [Dashboard](https://app.plotweaver.app)
+- [PlotWeaver app](https://app.plotweaver.app)
+
+## Contributing
+
+Issues and pull requests are welcome. For anything larger than a small fix, open an issue first so we can agree on the approach. Run the tests before you send a change:
+
+```bash
+npm install && npm test
+```
+
+## Support
+
+Write to [info@plotweaver.app](mailto:info@plotweaver.app) and include the request id from the error or response you are asking about. Report security issues to the same address.
 
 ## License
 

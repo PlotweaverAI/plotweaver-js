@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/PlotweaverAI/plotweaver-js/main/assets/banner.png" alt="PlotWeaver JavaScript and TypeScript library" width="100%"></p>
+<p align="center"><img src="assets/banner.png" alt="PlotWeaver JavaScript and TypeScript library" width="100%"></p>
 
 # PlotWeaver JavaScript and TypeScript library
 
